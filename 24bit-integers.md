@@ -2,6 +2,8 @@
 
 24bit integers aren't natively supported on most CPU's. This article lists a few ways to implement 24bit integers on non-24bit platforms.
 
+If none of these implementations work for your project, you can always refactor the code to use 16bit/32bit types instead.
+
 # _BitInt(24) and _ExtInt(24)
 `_BitInt(24)` and `_ExtInt(24)` are the easiest to implement, and can be done with a simple `typedef unsigned _BitInt(24) uint24_t`.
 
@@ -67,6 +69,10 @@ typedef struct {
 ```
 
 You can also try using bitfields. Values written to them will be converted to a 24bit integer. However, they are not packed as the bitfields access a 32bit integer under the hood.
+
+# C++ struct
+
+structs in C++ have a few more features than structs in C. Although I am not sure if they are better suited for a 24bit integer implementation compared to a C++ class.
 
 Pros:
 * Values should be truncated to 24bits.
