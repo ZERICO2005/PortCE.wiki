@@ -15,13 +15,13 @@ Cons:
 
 
 # int24_t C++ class
-```c
+```cpp
 class int24_t {
     private:
         uint8_t bytes[3];
 };
 ```
-Due to operator overloading and a few other features of C++, creating a C+
+Due to operator overloading and a few other features of C++, creating an int24_t class is probably the most accurate int24_t you can get on non-24bit platforms. It is exactly 3 bytes packed, and can be _almost_ used like a normal integer. However, there are a few caveats related to casting, since a class can't be "signed" or "unsigned". 
 
 Pros:
 * Exactly 3 bytes packed.
@@ -65,6 +65,8 @@ typedef struct {
     int32_t value : 24;
 } int24_t;
 ```
+
+You can also try using bitfields. Values written to them will be converted to a 24bit integer. However, they are not packed as the bitfields access a 32bit integer under the hood.
 
 Pros:
 * Values should be truncated to 24bits.
