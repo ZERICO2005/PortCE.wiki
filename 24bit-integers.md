@@ -1,6 +1,6 @@
 # 24bit integers
 
-24bit integers aren't natively supported on most CPU's. This article lists a few ways to implement 24bit integers for your PortCE program.
+24bit integers aren't natively supported on most CPU's. This article lists a few ways to implement 24bit integers on non-24bit platforms.
 
 # _BitInt(24) and _ExtInt(24)
 `_BitInt(24)` and `_ExtInt(24)` are the easiest to implement, and can be done with a simple `typedef unsigned _BitInt(24) uint24_t`.
